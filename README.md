@@ -1,13 +1,9 @@
 # daily-board
 
-평일 08:30(KST)에 채용 공고를 모아 모바일 페이지(`docs/index.html`, GitHub Pages)를 갱신하고 카카오톡 '나에게 보내기'로 알린다.
+평일 16:00(KST) 로컬 Claude 예약 작업이 채용 공고를 모아 JD를 분석하고, 비밀번호로 암호화한 모바일 페이지(`docs/index.html`, GitHub Pages)를 올린다. 다음 날 08:30 GitHub Actions가 카카오톡 '나에게 보내기'로 알린다.
 
-- `config.json`: 직무 키워드(T1 브랜드·캠페인 / T2 가까운 직무 / T3 서브), 제외어, 연차, 회사군, 소스
-- `job_bot.py`: 수집(토스 채용 페이지 JSON, Greenhouse API, 사람인 오픈 API) → 필터 → `state/jobs.json`, `docs/index.html`
-- `render_site.py`: 모바일 페이지 렌더
-- `kakao_notify.py`: Actions에서 카톡 알림 / `kakao_auth.py`: 로컬에서 1회 카카오 동의 → Secrets 저장
-- `.github/workflows/daily.yml`: 예약 실행. 수동 실행은 Actions 탭 → daily-board → Run workflow
-
-Secrets: `SARAMIN_ACCESS_KEY`(선택), `KAKAO_REST_KEY`, `KAKAO_REFRESH_TOKEN`, `KAKAO_CLIENT_SECRET`(선택), `KAKAO_STATE_KEY`
-
-로컬 실행: `python job_bot.py --dry-run` (stdlib만 사용)
+- `job_bot.py collect | profile | build | publish`
+- 소스: 토스 채용, Greenhouse(당근), Lever(채널톡), 배민 채용, 그리팅 사용사, 사람인 오픈 API(키), 원티드 OpenAPI(키 대기)
+- `render_site.py`: 페이지 렌더 + AES-GCM 암호화 (평문은 저장소에 올라가지 않음)
+- `kakao_notify.py` / `kakao_auth.py`: 카톡 알림 / 최초 1회 카카오 동의
+- 분석 지침·경험 데이터는 로컬 전용 (`ANALYZE.md`, `private/`)
