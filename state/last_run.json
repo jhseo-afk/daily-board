@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-10",
+ "raw": {
+  "toss": 16,
+  "greenhouse": 43,
+  "saramin": 0
+ },
+ "matched": 13,
+ "open": 13,
+ "new": 10,
+ "new_t1": 2,
+ "new_titles": [
+  "토스플레이스 Brand Manager",
+  "토스 Brand Manager (Marketing)",
+  "토스 Content Producer",
+  "토스플레이스 Content Producer (일반계약직)",
+  "토스 Marketing Specialist"
+ ],
+ "errors": []
+}

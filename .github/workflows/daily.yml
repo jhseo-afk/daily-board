@@ -1,0 +1,51 @@
+name: daily-board
+on:
+  schedule:
+    - cron: "30 23 * * 0-4"   # KST 평일 08:30 (GitHub 사정으로 10~30분 늦을 수 있음)
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: "카톡 알림 보내기"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: daily-board
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: collect + build page
+        env:
+          SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
+        run: python job_bot.py
+      - name: kakao notify
+        if: ${{ github.event_name == 'schedule' || inputs.notify }}
+        continue-on-error: true
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_STATE_KEY: ${{ secrets.KAKAO_STATE_KEY }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          if [ -z "$KAKAO_REST_KEY" ]; then echo "kakao secrets not set → skip"; exit 0; fi
+          umask 077
+          if [ -f state/kakao_token.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -in state/kakao_token.enc -out "$RUNNER_TEMP/rt_in" -pass env:KAKAO_STATE_KEY || true
+          fi
+          KAKAO_ROTATED_TOKEN_IN="$RUNNER_TEMP/rt_in" KAKAO_ROTATED_TOKEN_FILE="$RUNNER_TEMP/rt_out" python kakao_notify.py
+          if [ -s "$RUNNER_TEMP/rt_out" ]; then
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/rt_out" -out state/kakao_token.enc -pass env:KAKAO_STATE_KEY
+          fi
+      - name: commit page + state
+        run: |
+          git config user.name "daily-board-bot"
+          git config user.email "daily-board-bot@users.noreply.github.com"
+          git add docs state
+          git diff --cached --quiet || git commit -m "daily update $(TZ=Asia/Seoul date +%F)"
+          git push
