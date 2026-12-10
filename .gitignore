@@ -1,3 +1,8 @@
 target_keywords.md
 out/
 __pycache__/
+private/
+state/jd/
+state/pending.json
+state/collect_run.json
+ANALYZE.md

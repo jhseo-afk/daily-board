@@ -39,8 +39,8 @@ def refresh(refresh_token: str) -> dict:
 
 def main() -> None:
     summary = json.loads((BASE / "state" / "last_run.json").read_text(encoding="utf-8"))
-    if summary["new"] == 0 and not summary["errors"]:
-        print("no new jobs → 알림 생략")
+    if not summary.get("top") and not summary.get("errors"):
+        print("추천 공고 없음 → 알림 생략")
         return
 
     candidates = []
@@ -62,12 +62,12 @@ def main() -> None:
         print("refresh token rotated (암호화해서 저장)")
 
     site = os.environ["SITE_URL"]
-    lines = [f"[Daily Board] {summary['date'][5:].replace('-', '/')} 새 공고 {summary['new']}건 (브랜드·캠페인 {summary['new_t1']})"]
-    lines += [f"· {t}" for t in summary["new_titles"][:4]]
-    if summary["new"] > 4:
-        lines.append(f"외 {summary['new'] - 4}건")
-    if summary["errors"]:
-        lines.append("! 수집 오류: " + ", ".join(e.split(':')[0] for e in summary["errors"]))
+    d = summary["date"][5:].replace("-", "/")
+    lines = [f"[Daily Board] {d} 분석 · 열린 공고 {summary['open']}건 (새 공고 {summary['new']})"]
+    for n, t in enumerate(summary.get("top", [])[:3], 1):
+        lines.append(f"{n}. {t['company']} {t['title']} · {t['fit']}" + (" NEW" if t.get("is_new") else ""))
+    if summary.get("errors"):
+        lines.append("수집 오류: " + ", ".join(summary["errors"]))
     text = "\n".join(lines)[:195]
 
     template = {"object_type": "text", "text": text, "button_title": "공고 보기",

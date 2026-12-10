@@ -1,6 +1,4 @@
 {
-  "mail_to": "",
-  "mail_subject_prefix": "[공고봇]",
   "career_years": {
     "min_allowed_max": 3,
     "max_at_least": 2
@@ -114,9 +112,46 @@
     "보험설계",
     "분양",
     "가맹",
-    "학원"
+    "학원",
+    "amd",
+    "영업관리",
+    "운영지원",
+    "일본",
+    "태국",
+    "중화권",
+    "영미권",
+    "thailand",
+    "japan",
+    "인재풀",
+    "マーケ",
+    "スペシャリスト",
+    "担当"
   ],
   "company_groups": {
+    "외식·식품 IT": [
+      "토스플레이스",
+      "우아한형제들",
+      "배민",
+      "배달의민족",
+      "캐치테이블",
+      "와드",
+      "컬리",
+      "마켓컬리",
+      "요기요",
+      "위대한상상",
+      "쿠팡이츠",
+      "페이히어",
+      "한국신용데이터",
+      "캐시노트",
+      "테이블링",
+      "먼슬리키친",
+      "정육각",
+      "쿠캣",
+      "프레시지",
+      "오아시스",
+      "오더히어",
+      "나우버스킹"
+    ],
     "핀테크·결제": [
       "토스",
       "비바리퍼블리카",
@@ -127,22 +162,10 @@
       "뱅크샐러드",
       "레이니스트",
       "핀다",
-      "페이코",
-      "한국신용데이터",
-      "캐시노트",
-      "페이히어"
+      "페이코"
     ],
     "로컬·자영업": [
       "당근",
-      "우아한형제들",
-      "배달의민족",
-      "위대한상상",
-      "요기요",
-      "쿠팡이츠",
-      "와드",
-      "캐치테이블",
-      "테이블링",
-      "먼슬리키친",
       "야놀자",
       "여기어때",
       "브레이브모바일",
@@ -178,6 +201,24 @@
       "밀리의서재",
       "왓챠",
       "마이리얼트립"
+    ],
+    "식품 대기업": [
+      "CJ제일제당",
+      "풀무원",
+      "오리온",
+      "농심",
+      "오뚜기",
+      "롯데웰푸드",
+      "빙그레",
+      "동원F&B",
+      "대상",
+      "매일유업",
+      "남양유업",
+      "하이트진로",
+      "SPC",
+      "삼양식품",
+      "hy",
+      "팔도"
     ]
   },
   "sources": {
@@ -193,6 +234,31 @@
         "daangn": "당근"
       }
     },
+    "lever": {
+      "enabled": true,
+      "boards": {
+        "zoyi": "채널코퍼레이션(채널톡)"
+      }
+    },
+    "woowahan": {
+      "enabled": true
+    },
+    "greeting": {
+      "enabled": true,
+      "sites": {
+        "캐치테이블": "https://career.catchtable.co.kr",
+        "컬리": "https://kurly.career.greetinghr.com",
+        "무신사": "https://www.musinsacareers.com",
+        "야놀자": "https://careers.yanolja.co",
+        "마이리얼트립": "https://myrealtrip.career.greetinghr.com",
+        "직방": "https://zigbang.career.greetinghr.com",
+        "숨고": "https://soomgo.career.greetinghr.com",
+        "크몽": "https://kmong.career.greetinghr.com",
+        "강남언니": "https://career.gangnamunni.com",
+        "핀다": "https://finda.career.greetinghr.com",
+        "카카오페이": "https://careers.kakaopay.com"
+      }
+    },
     "saramin": {
       "enabled": true,
       "job_cd": "1429 1468 1469 1470 1431 1451 1412 1413 1418 1463 1438 1435",
@@ -202,7 +268,9 @@
         "브랜드마케팅",
         "Brand Manager",
         "캠페인 기획",
-        "IMC"
+        "IMC",
+        "식품 브랜드매니저",
+        "외식 마케팅"
       ],
       "count": 110,
       "published_days": 14
@@ -217,5 +285,16 @@
     "crm",
     "분석",
     "인사이트"
-  ]
+  ],
+  "downgrade_groups": [
+    "식품 대기업"
+  ],
+  "group_bonus": {
+    "외식·식품 IT": 30,
+    "로컬·자영업": 20,
+    "핀테크·결제": 20,
+    "B2B SaaS": 10,
+    "브랜드 강한 IT": 10,
+    "식품 대기업": 10
+  }
 }
