@@ -1,14 +1,27 @@
 {
- "date": "2026-12-10",
- "raw": {
-  "toss": 16,
-  "greenhouse": 43,
-  "saramin": 0
- },
- "matched": 13,
- "open": 13,
- "new": 0,
+ "date": "2026-12-12",
+ "open": 30,
+ "new": 1,
  "new_t1": 0,
- "new_titles": [],
+ "top": [
+  {
+   "company": "토스플레이스",
+   "title": "Brand Manager",
+   "fit": 81,
+   "is_new": false
+  },
+  {
+   "company": "캐치테이블",
+   "title": "콘텐츠 마케터 (1년 계약직)",
+   "fit": 83,
+   "is_new": false
+  },
+  {
+   "company": "토스",
+   "title": "Brand Manager (Marketing)",
+   "fit": 76,
+   "is_new": false
+  }
+ ],
  "errors": []
 }
