@@ -460,7 +460,9 @@ def cmd_publish() -> None:
     r = git("-c", "user.name=daily-board-bot", "-c", "user.email=daily-board-bot@users.noreply.github.com",
             "commit", "-qm", f"daily build {dt.datetime.now(KST):%Y-%m-%d}")
     p = git("push", "-q")
-    print("published" if p.returncode == 0 else f"push failed: {p.stderr}")
+    if p.returncode != 0:
+        raise SystemExit(f"push failed: {p.stderr}")
+    print("published")
 
 
 def main() -> None:
